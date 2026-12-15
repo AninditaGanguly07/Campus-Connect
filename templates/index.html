@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusConnect | Placement Management</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">C</div>
+            <div>
+                <h2>CampusConnect</h2>
+                <span>PLACEMENT PORTAL</span>
+            </div>
+        </div>
+
+        <div class="nav-label">MAIN MENU</div>
+
+        <nav class="navigation">
+
+            <button class="nav-link active" data-page="dashboard">
+                <span class="nav-icon">▦</span>
+                Dashboard
+            </button>
+
+            <button class="nav-link" data-page="students">
+                <span class="nav-icon">♙</span>
+                Students
+            </button>
+
+            <button class="nav-link" data-page="companies">
+                <span class="nav-icon">▤</span>
+                Companies
+            </button>
+
+            <button class="nav-link" data-page="jobs">
+                <span class="nav-icon">▣</span>
+                Job Listings
+            </button>
+
+            <button class="nav-link" data-page="applications">
+                <span class="nav-icon">▧</span>
+                Applications
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-help">
+                <div class="help-icon">✦</div>
+                <h4>CampusConnect</h4>
+                <p>Your placement journey, organized in one place.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <span>System Admin</span>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menu-toggle">☰</button>
+                <div>
+                    <h1 id="page-title">Dashboard</h1>
+                    <p id="page-subtitle">Welcome back! Here's your placement overview.</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    System Online
+                </div>
+
+                <div class="top-avatar">A</div>
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD PAGE -->
+        <section id="dashboard" class="page">
+
+            <div class="welcome-banner">
+                <div>
+                    <span class="eyebrow">PLACEMENT OVERVIEW</span>
+                    <h2>Welcome to CampusConnect!</h2>
+                    <p>Manage your campus recruitment activities from one place.</p>
+                </div>
+                <div class="welcome-decoration">✦</div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Dashboard Overview</h2>
+                    <p>Here's what's happening in your placement portal.</p>
+                </div>
+            </div>
+
+            
+<!-- STATISTICS -->
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <span>Total Students</span>
+            <div class="stat-icon purple">♙</div>
+        </div>
+        <h2 id="student-count">0</h2>
+        <p>Registered students</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <span>Companies</span>
+            <div class="stat-icon blue">▤</div>
+        </div>
+        <h2 id="company-count">0</h2>
+        <p>Recruiting companies</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <span>Available Jobs</span>
+            <div class="stat-icon green">▣</div>
+        </div>
+        <h2 id="job-count">0</h2>
+        <p>Active opportunities</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <span>Applications</span>
+            <div class="stat-icon orange">▧</div>
+        </div>
+        <h2 id="application-count">0</h2>
+        <p>Submitted applications</p>
+    </div>
+
+</div> <!-- CLOSE ORIGINAL STATS GRID -->
+
+
+<!-- APPLICATION STATUS SUMMARY -->
+<div class="section-heading">
+    <div>
+        <h2>Application Status Overview</h2>
+        <p>Track recruitment outcomes at a glance.</p>
+    </div>
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card clickable-status" data-status="Applied" role="button" tabindex="0">
+        <div class="stat-top">
+            <span>Applied</span>
+            <div class="stat-icon orange">▧</div>
+        </div>
+        <h2 id="applied-count">0</h2>
+        <p>Applications submitted</p>
+    </div>
+
+    <div class="stat-card clickable-status" data-status="Shortlisted" role="button" tabindex="0">
+        <div class="stat-top">
+            <span>Shortlisted</span>
+            <div class="stat-icon blue">✓</div>
+        </div>
+        <h2 id="shortlisted-count">0</h2>
+        <p>Candidates shortlisted</p>
+    </div>
+
+    <div class="stat-card clickable-status" data-status="Selected" role="button" tabindex="0">
+        <div class="stat-top">
+            <span>Selected</span>
+            <div class="stat-icon green">★</div>
+        </div>
+        <h2 id="selected-count">0</h2>
+        <p>Successfully selected</p>
+    </div>
+
+    <div class="stat-card clickable-status" data-status="Rejected" role="button" tabindex="0">
+        <div class="stat-top">
+            <span>Rejected</span>
+            <div class="stat-icon purple">×</div>
+        </div>
+        <h2 id="rejected-count">0</h2>
+        <p>Applications rejected</p>
+    </div>
+
+</div> <!-- CLOSE APPLICATION STATUS GRID -->
+
+            <!-- QUICK ACCESS -->
+            <div class="section-heading">
+                <div>
+                    <h2>Quick Access</h2>
+                    <p>Navigate to the sections you use most.</p>
+                </div>
+            </div>
+
+            <div class="quick-grid">
+
+                <button class="quick-card" data-goto="students">
+                    <div class="quick-icon purple">♙</div>
+                    <h3>Student Directory</h3>
+                    <p>View registered student profiles.</p>
+                    <span>Explore students →</span>
+                </button>
+
+                <button class="quick-card" data-goto="companies">
+                    <div class="quick-icon blue">▤</div>
+                    <h3>Company Directory</h3>
+                    <p>Explore participating companies.</p>
+                    <span>Explore companies →</span>
+                </button>
+
+                <button class="quick-card" data-goto="jobs">
+                    <div class="quick-icon green">▣</div>
+                    <h3>Job Opportunities</h3>
+                    <p>Discover available placement roles.</p>
+                    <span>Explore jobs →</span>
+                </button>
+
+            </div>
+
+        </section>
+       
+<!-- STUDENTS PAGE -->
+<section id="students" class="page hidden">
+
+    <div class="content-card">
+
+        <div class="section-heading">
+            <div>
+                <h2>Student Directory</h2>
+                <p>Manage and explore registered student information.</p>
+            </div>
+
+            <span class="record-label" id="student-total">
+                0 Records
+            </span>
+        </div>
+
+        <!-- STUDENT TOOLBAR -->
+        <div class="student-toolbar">
+
+            <input
+                type="search"
+                id="student-search"
+                placeholder="Search by name, email or branch..."
+            >
+
+            <button class="primary-btn" id="add-student-btn">
+                + Add Student
+            </button>
+
+        </div>
+
+        <!-- STUDENT TABLE -->
+        <div class="table-container">
+
+            <table id="student-table">
+
+                <thead>
+                    <tr>
+                        <th>STUDENT ID</th>
+                        <th>FULL NAME</th>
+                        <th>EMAIL ADDRESS</th>
+                        <th>BRANCH</th>
+                        <th>CGPA</th>
+                        <th>GRADUATION YEAR</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+
+                <tbody id="student-table-body"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ADD / EDIT STUDENT MODAL -->
+<div class="modal-overlay hidden" id="student-modal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <div>
+                <h2 id="modal-title">Add New Student</h2>
+                <p>Enter the student's academic information.</p>
+            </div>
+
+            <button type="button"
+                    class="close-modal"
+                    id="close-modal">
+                &times;
+            </button>
+
+        </div>
+
+        <form id="student-form">
+
+            <input type="hidden" id="student-id">
+
+            <div class="form-group">
+                <label for="full-name">Full Name</label>
+                <input
+                    type="text"
+                    id="full-name"
+                    placeholder="Enter full name"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter email address"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="branch">Branch</label>
+                <select id="branch" required>
+                    <option value="">Select branch</option>
+                    <option value="CSE">Computer Science</option>
+                    <option value="ECE">Electronics & Communication</option>
+                    <option value="IT">Information Technology</option>
+                    <option value="EE">Electrical Engineering</option>
+                    <option value="ME">Mechanical Engineering</option>
+                    <option value="CE">Civil Engineering</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="cgpa">CGPA</label>
+                    <input
+                        type="number"
+                        id="cgpa"
+                        min="0"
+                        max="10"
+                        step="0.01"
+                        placeholder="e.g. 8.50"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="graduation-year">
+                        Graduation Year
+                    </label>
+                    <input
+                        type="number"
+                        id="graduation-year"
+                        min="2000"
+                        max="2100"
+                        placeholder="e.g. 2027"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <div class="modal-actions">
+
+                <button type="button"
+                        class="secondary-btn"
+                        id="cancel-modal">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                        class="primary-btn"
+                        id="save-student-btn">
+                    Save Student
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+        <!-- COMPANIES PAGE -->
+        <section id="companies" class="page hidden">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Company Directory</h2>
+                    <p>Explore organizations participating in campus recruitment.</p>
+                </div>
+                <span class="record-label" id="company-total">0 Companies</span>
+            </div>
+
+            <div class="company-grid" id="company-list"></div>
+
+        </section>
+
+
+        <!-- JOBS PAGE -->
+        <section id="jobs" class="page hidden">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Available Job Opportunities</h2>
+                    <p>Explore roles and their placement eligibility criteria.</p>
+                </div>
+                <span class="record-label" id="job-total">0 Opportunities</span>
+            </div>
+
+            <div class="job-grid" id="job-list"></div>
+
+        </section>
+
+
+        
+<!-- APPLICATIONS PAGE -->
+<section id="applications" class="page hidden">
+
+    <div class="section-heading">
+        <div>
+            <h2>Application Tracking</h2>
+            <p>Manage student applications and recruitment progress.</p>
+        </div>
+        <span class="record-label" id="application-total">
+            0 Applications
+        </span>
+    </div>
+
+    <!-- ADD APPLICATION FORM -->
+    <div class="content-card application-form-card">
+
+        <div class="section-heading">
+            <div>
+                <h2>Submit New Application</h2>
+                <p>Register a student for an available placement opportunity.</p>
+            </div>
+        </div>
+
+        <form id="application-form">
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="application-student">
+                        Select Student
+                    </label>
+
+                    <select id="application-student" required>
+                        <option value="">Choose a student</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="application-job">
+                        Select Job Opportunity
+                    </label>
+
+                    <select id="application-job" required>
+                        <option value="">Choose a job</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit" class="primary-btn"
+                    id="submit-application-btn">
+                Submit Application
+            </button>
+
+            <p id="eligibility-feedback"></p>
+            <p id="application-feedback"></p>
+
+        </form>
+
+    </div>
+
+    <!-- APPLICATION RECORDS -->
+    <div class="content-card application-records-card">
+
+        <div class="section-heading">
+            <div>
+                <h2>Application Records</h2>
+                <p>Track and update recruitment outcomes.</p>
+            </div>
+        </div>
+
+        <!-- APPLICATION SEARCH AND FILTER -->
+<div class="application-filters">
+
+    <div class="form-group">
+        <label for="application-search">
+            Search Applications
+        </label>
+
+        <input
+            type="text"
+            id="application-search"
+            placeholder="Search by student, company, job or ID..."
+        >
+    </div>
+
+    <div class="form-group">
+        <label for="application-status-filter">
+            Filter by Status
+        </label>
+
+        <select id="application-status-filter">
+            <option value="">All Statuses</option>
+            <option value="Applied">Applied</option>
+            <option value="Shortlisted">Shortlisted</option>
+            <option value="Selected">Selected</option>
+            <option value="Rejected">Rejected</option>
+        </select>
+    </div>
+
+</div>
+        <div class="table-container">
+
+            <table id="application-table">
+
+                <thead>
+                    <tr>
+                        <th>APPLICATION ID</th>
+                        <th>STUDENT NAME</th>
+                        <th>JOB ROLE</th>
+                        <th>COMPANY</th>
+                        <th>APPLIED DATE</th>
+                        <th>STATUS</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+
+                <tbody id="application-table-body">
+
+                    <tr>
+                        <td colspan="7">
+                            No application records available.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+        <footer class="footer">
+            <p>© 2026 CampusConnect. Campus Placement Management System.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
